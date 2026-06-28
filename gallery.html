@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariana Mark Felix | Full Portfolio Gallery | Fashion & Commercial Model</title>
+    
+    <!-- SEO, AEO, & GEO Meta Tags -->
+    <meta name="description" content="View the full digital portfolio and modeling gallery of Mariana Mark Felix, including editorial, fashion, and commercial shots.">
+    <meta name="keywords" content="Mariana Mark Felix Portfolio, Fashion Gallery, Commercial Model Photos, Ghanaian Model Portfolio">
+    <meta name="author" content="Mariana Mark Felix">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Mariana Mark Felix | Full Portfolio Gallery">
+    <meta property="og:description" content="View the full digital portfolio and modeling gallery of Mariana Mark Felix, including editorial, fashion, and commercial shots.">
+    <meta property="og:image" content="assets/images/mariana_01.jpg">
+    <meta property="og:url" content="https://www.marianamarkfelix.com/gallery.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Structured Data for Answer/Generative Engines (AEO & GEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "name": "Mariana Mark Felix Modeling Portfolio",
+      "description": "Full digital portfolio and modeling gallery of Mariana Mark Felix.",
+      "url": "https://www.marianamarkfelix.com/gallery.html",
+      "author": {
+        "@type": "Person",
+        "name": "Mariana Mark Felix"
+      }
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Gallery Page Specific Styles */
+        .gallery-header {
+            padding: 8rem 0 3rem;
+            text-align: center;
+        }
+
+        .gallery-header h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--border-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+
+        .btn-back svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+        }
+
+        /* Full Gallery Grid */
+        .full-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-auto-rows: 350px;
+            gap: 0.75rem;
+            padding-bottom: 6rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item .image-wrapper {
+            min-height: 100%;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover .image-wrapper {
+            border-color: var(--accent-color);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border: 1px solid var(--border-color);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            border-color: var(--accent-color);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox-nav:hover {
+            border-color: var(--accent-color);
+        }
+
+        .lightbox-prev { left: 2rem; }
+        .lightbox-next { right: 2rem; }
+
+        .image-counter {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Gallery Footer */
+        .gallery-footer {
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .gallery-footer p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .full-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 220px;
+                gap: 0.5rem;
+            }
+
+            .lightbox-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .lightbox-prev { left: 0.75rem; }
+            .lightbox-next { right: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">MMF</a>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#comp-card">Comp Card</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="gallery-header">
+            <a href="index.html#portfolio" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+            </a>
+            <h1>Full Portfolio</h1>
+            <p>43 images — Fashion, editorial, and lifestyle.</p>
+        </div>
+
+        <div class="full-gallery-grid" id="galleryGrid">
+        </div>
+    </div>
+
+    <footer class="gallery-footer">
+        <p>&copy; 2026 Mariana Mark Felix. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8249;</button>
+        <img src="" alt="Gallery Image" id="lightboxImg">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">&#8250;</button>
+        <div class="image-counter" id="imageCounter"></div>
+    </div>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const totalImages = 43;
+        const grid = document.getElementById('galleryGrid');
+
+        // Generate all gallery items
+        for (let i = 1; i <= totalImages; i++) {
+            const num = i.toString().padStart(2, '0');
+            const src = `assets/images/mariana_${num}.jpg`;
+
+            const item = document.createElement('div');
+            item.className = 'gallery-item gs-image';
+            item.innerHTML = `<div class="image-wrapper"><img src="${src}" alt="Mariana Mark Felix - Photo ${i}" loading="lazy"></div>`;
+            item.dataset.index = i - 1;
+            grid.appendChild(item);
+        }
+
+        // GSAP staggered reveal
+        gsap.utils.toArray('.gallery-item').forEach((item) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 92%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 40,
+                opacity: 0,
+                duration: 0.6,
+                ease: 'power2.out'
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const imageCounter = document.getElementById('imageCounter');
+        let currentIndex = 0;
+
+        // Hamburger Menu Logic
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        function getSrc(index) {
+            const num = (index + 1).toString().padStart(2, '0');
+            return `assets/images/mariana_${num}.jpg`;
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            lightboxImg.src = getSrc(currentIndex);
+            imageCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigate(direction) {
+            currentIndex = (currentIndex + direction + totalImages) % totalImages;
+            lightboxImg.src = getSrc(currentIndex);
+            imageCounter.textContent = `${currentIndex + 1} / ${totalImages}`;
+        }
+
+        function navigateRandom() {
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * totalImages);
+            } while (nextIndex === currentIndex && totalImages > 1);
+            
+            currentIndex = nextIndex;
+            
+            // Optional: fade out and fade in for smoothness
+            gsap.to(lightboxImg, {
+                opacity: 0.2, 
+                duration: 0.2, 
+                onComplete: () => {
+                    lightboxImg.src = getSrc(currentIndex);
+                    imageCounter.textContent = `Random — ${currentIndex + 1} / ${totalImages}`;
+                    gsap.to(lightboxImg, {opacity: 1, duration: 0.3});
+                }
+            });
+        }
+
+        // Event Listeners
+        grid.addEventListener('click', (e) => {
+            const item = e.target.closest('.gallery-item');
+            if (item) openLightbox(parseInt(item.dataset.index));
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', () => navigate(-1));
+        lightboxNext.addEventListener('click', () => navigate(1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Swipe Logic (Random Navigation)
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        lightbox.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        lightbox.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
+
+        function handleSwipe() {
+            if (Math.abs(touchEndX - touchStartX) > 50) {
+                // Swiped enough distance left or right
+                navigateRandom();
+            }
+        }
+    </script>
+</body>
+</html>
